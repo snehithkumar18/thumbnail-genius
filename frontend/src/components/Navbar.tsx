@@ -16,6 +16,13 @@ interface NavbarProps {
   onOpenAuth: (tab?: "login" | "signup") => void;
 }
 
+const NAV_ITEMS = [
+  { label: "Features", url: "/#features" },
+  { label: "Pricing", url: "/pricing" },
+  { label: "Gallery", url: "/gallery" },
+  { label: "Waitlist", url: "/waitlist" },
+];
+
 const Navbar = ({ onOpenAuth }: NavbarProps) => {
   const { user } = useAuth();
   const location = useLocation();
@@ -33,13 +40,13 @@ const Navbar = ({ onOpenAuth }: NavbarProps) => {
 
         {/* Desktop Links */}
         <div className="hidden tab:flex items-center gap-8">
-          {["Features", "Templates", "Pricing", "Enterprise"].map((item) => (
+          {NAV_ITEMS.map((item) => (
             <Link
-              key={item}
-              to={`/#${item.toLowerCase()}`}
+              key={item.label}
+              to={item.url}
               className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
-              {item}
+              {item.label}
             </Link>
           ))}
         </div>
@@ -83,13 +90,13 @@ const Navbar = ({ onOpenAuth }: NavbarProps) => {
                       </DialogClose>
                    </div>
                    <div className="flex-1 flex flex-col p-6 gap-2">
-                        {["Features", "Templates", "Pricing", "Enterprise"].map((item) => (
-                        <DialogClose asChild key={item}>
+                        {NAV_ITEMS.map((item) => (
+                        <DialogClose asChild key={item.label}>
                            <Link
-                              to={`/#${item.toLowerCase()}`}
+                              to={item.url}
                               className="text-2xl font-semibold py-4 border-b border-border/50 text-foreground"
                            >
-                              {item}
+                              {item.label}
                            </Link>
                         </DialogClose>
                         ))}
@@ -100,10 +107,9 @@ const Navbar = ({ onOpenAuth }: NavbarProps) => {
                             <Link to="/dashboard">Go to Dashboard</Link>
                          </Button>
                       ) : (
-                         <>
-                            <Button size="xl" variant="outline" className="w-full" onClick={onAuthClick}>Sign In</Button>
-                            <Button size="xl" variant="hero" className="w-full" onClick={onAuthClick}>Start Free Trial</Button>
-                         </>
+                         <Button size="xl" variant="hero" className="w-full" onClick={onAuthClick}>
+                            Get Started Free
+                         </Button>
                       )}
                    </div>
                 </div>
@@ -113,6 +119,6 @@ const Navbar = ({ onOpenAuth }: NavbarProps) => {
       </div>
     </nav>
   );
-}
+};
 
 export default Navbar;

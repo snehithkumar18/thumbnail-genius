@@ -28,6 +28,10 @@ const CREDIT_COSTS: Record<string, number> = {
 const STYLE_PROMPTS: Record<string, string> = {
   realistic: "photorealistic, high detail, natural lighting",
   cinematic: "cinematic look, anamorphic, dramatic shadows, film grain",
+  "tech-minimal": "dark tech aesthetic, matte charcoal background, sleek product focus, subtle cyan and orange neon accents, razor sharp 8k editorial look",
+  "gaming-energy": "explosive high-energy esports gamer style, high-saturation neon rim lighting, dynamic particle embers, bold vibrant contrast",
+  "finance-authority": "wall street corporate authority aesthetic, deep crimson red and metallic gold accents, sophisticated data charts, dramatic rim lighting",
+  "vox-documentary": "documentary editorial collage style, vintage risograph paper texture, desaturated authentic tones, handcrafted investigative journalism aesthetic",
   "bold graphic": "bold graphic design, strong colors, flat illustration style",
   "dark dramatic": "dark moody atmosphere, dramatic rim lighting, deep shadows",
   minimal: "minimalist, clean, simple composition, negative space",
@@ -217,7 +221,7 @@ serve(async (req) => {
     if (authError || !user) {
       console.error("[generate-thumbnail] AUTH FAILED:", authError?.message);
       return new Response(JSON.stringify({ error: `[Auth Error]: ${authError?.message || "Invalid token"}`, detail: authError?.message }), {
-        status: 200,
+        status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -332,7 +336,9 @@ serve(async (req) => {
     const styleModifier = STYLE_PROMPTS[style.toLowerCase()] || "";
     const aspectRatio = format === "9:16" ? "vertical portrait 9:16 aspect ratio" : "youtube thumbnail, 16:9 aspect ratio";
     
-    let imagePrompt = `${finalPrompt}. ${styleModifier}. ${aspectRatio}, eye-catching, high quality, professional photography.`;
+    // Anatomical & Artifact Prevention Quality Armor (Ensures best models generate flawless faces, hands & typography without credit waste)
+    const QUALITY_ARMOR = "8k ultra-sharp focus, pristine hand anatomy, perfectly formed fingers, authentic facial expression, high contrast lighting, clean legible typography, professional color grading, zero blur or distorted artifacts";
+    let imagePrompt = `${finalPrompt}. ${styleModifier}. ${aspectRatio}, ${QUALITY_ARMOR}, eye-catching, professional photography.`;
 
     const extractedHeadline = extractHeadlineText(prompt);
 

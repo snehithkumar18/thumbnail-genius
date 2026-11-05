@@ -84,7 +84,7 @@ const FAQSection = () => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
-    <section className="py-24 bg-[#FAFAFE] relative overflow-hidden border-t border-[#EAE5F5]" ref={ref}>
+    <section id="faq" className="py-24 bg-[#FAFAFE] relative overflow-hidden border-t border-[#EAE5F5]" ref={ref}>
       <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

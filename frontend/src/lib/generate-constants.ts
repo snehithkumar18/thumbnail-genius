@@ -1,6 +1,10 @@
 export const STYLE_PRESETS = [
   { id: "realistic", label: "Realistic", emoji: "📷", image: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=200&h=120&fit=crop" },
   { id: "cinematic", label: "Cinematic", emoji: "🎬", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=200&h=120&fit=crop" },
+  { id: "tech-minimal", label: "Dark Tech (MKBHD)", emoji: "⚡", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&h=120&fit=crop" },
+  { id: "gaming-energy", label: "MrBeast High-Energy", emoji: "🔥", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200&h=120&fit=crop" },
+  { id: "finance-authority", label: "Finance Authority", emoji: "📊", image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=200&h=120&fit=crop" },
+  { id: "vox-documentary", label: "Documentary Noir", emoji: "🎥", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=200&h=120&fit=crop" },
   { id: "bold graphic", label: "Bold Graphic", emoji: "🎨", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=200&h=120&fit=crop" },
   { id: "dark dramatic", label: "Dark Dramatic", emoji: "🌑", image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=200&h=120&fit=crop" },
   { id: "minimal", label: "Minimal", emoji: "✨", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=200&h=120&fit=crop" },

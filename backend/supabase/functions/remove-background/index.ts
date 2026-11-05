@@ -116,6 +116,42 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    // SSRF validation
+    const parsedUrl = new URL(image_url);
+    if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+      return new Response(JSON.stringify({ error: "Invalid URL protocol" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const host = parsedUrl.hostname.toLowerCase();
+    if (host === 'localhost' || host === '127.0.0.1' || host.startsWith('169.254.') || host.startsWith('10.') || host.startsWith('192.168.')) {
+      return new Response(JSON.stringify({ error: "Forbidden image host" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Credit verification
+    const supabaseServiceKey = Deno.env.get("SB_SERVICE_ROLE_JWT") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const supabaseAdmin = supabaseServiceKey ? createClient(supabaseUrl, supabaseServiceKey) : null;
+    const bypassCredits = Deno.env.get("BYPASS_CREDITS") === "true";
+
+    if (!bypassCredits && supabaseAdmin) {
+      const { data: userCredits } = await supabaseAdmin
+        .from('user_credits')
+        .select('credits_remaining')
+        .eq('user_id', user.id)
+        .single();
+
+      if (!userCredits || (userCredits.credits_remaining ?? 0) < 1) {
+        return new Response(JSON.stringify({ error: "Insufficient credits for background removal", code: "NO_CREDITS" }), {
+          status: 402,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
     const falData = await runFalJob(
       "fal-ai/birefnet",
       {
@@ -130,6 +166,17 @@ Deno.serve(async (req: Request) => {
     const cleanedImageUrl = extractFalImageUrl(falData);
     if (!cleanedImageUrl) {
       throw new Error("No processed image returned by BiRefNet");
+    }
+
+    // Deduct credit
+    if (!bypassCredits && supabaseAdmin) {
+      await supabaseAdmin.rpc('deduct_user_credits', { p_user_id: user.id, p_amount: 1 });
+      await supabaseAdmin.from('credit_transactions').insert({
+        user_id: user.id,
+        action_type: 'remove_background',
+        credits_deducted: 1,
+        model_used: 'fal-ai/birefnet'
+      });
     }
 
     return new Response(JSON.stringify({ image_url: cleanedImageUrl }), {

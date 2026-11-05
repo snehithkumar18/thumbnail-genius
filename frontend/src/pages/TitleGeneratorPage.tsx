@@ -167,7 +167,7 @@ const TitleGeneratorPage = () => {
   const handleUseForThumbnail = (title: string) => {
     const hook = viralAnalysis?.key_moment ? `, key moment: "${viralAnalysis.key_moment.slice(0, 60)}"` : "";
     const prompt = `YouTube thumbnail for video titled: "${title}"${hook}, dramatic cinematic lighting, bold 3D text overlay, 16:9 aspect ratio, eye-catching viral composition`;
-    navigate("/dashboard", { state: { prefillPrompt: prompt } });
+    navigate("/dashboard/generate", { state: { prefillPrompt: prompt } });
   };
 
   return (

@@ -52,6 +52,19 @@ serve(async (req) => {
       });
     }
 
+    try {
+      const parsedUrl = new URL(image_url);
+      if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+        return new Response(JSON.stringify({ error: "Invalid image URL scheme" }), { status: 400, headers: corsHeaders });
+      }
+      const h = parsedUrl.hostname.toLowerCase();
+      if (h === 'localhost' || h === '127.0.0.1' || h.startsWith('169.254.') || h.startsWith('10.') || h.startsWith('192.168.')) {
+        return new Response(JSON.stringify({ error: "Forbidden image host" }), { status: 403, headers: corsHeaders });
+      }
+    } catch {
+      return new Response(JSON.stringify({ error: "Malformed image URL" }), { status: 400, headers: corsHeaders });
+    }
+
     // Check credits
     let { data: creditData, error: creditError } = await supabase
       .from("user_credits")

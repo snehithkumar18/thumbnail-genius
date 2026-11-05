@@ -142,7 +142,7 @@ export function DashboardTopBar() {
               <DropdownMenuItem onClick={() => navigate("/pricing")} className="text-foreground">
                 <Gift className="h-4 w-4 mr-2" /> Buy Credits
               </DropdownMenuItem>
-              <DropdownMenuItem className="text-foreground">
+              <DropdownMenuItem onClick={() => navigate("/dashboard/referrals")} className="text-foreground">
                 <Users className="h-4 w-4 mr-2" /> Refer a Friend
               </DropdownMenuItem>
               <DropdownMenuSeparator />

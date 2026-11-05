@@ -165,6 +165,21 @@ serve(async (req) => {
         return new Response(JSON.stringify({ error: "Unauthorized user" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    if (image_url) {
+      try {
+        const parsedUrl = new URL(image_url);
+        if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+          return new Response(JSON.stringify({ error: "Invalid image URL scheme" }), { status: 400, headers: corsHeaders });
+        }
+        const h = parsedUrl.hostname.toLowerCase();
+        if (h === 'localhost' || h === '127.0.0.1' || h.startsWith('169.254.') || h.startsWith('10.') || h.startsWith('192.168.')) {
+          return new Response(JSON.stringify({ error: "Forbidden image host" }), { status: 403, headers: corsHeaders });
+        }
+      } catch {
+        return new Response(JSON.stringify({ error: "Malformed image URL" }), { status: 400, headers: corsHeaders });
+      }
+    }
+
     const layers: DetectedLayer[] = [];
     const notices: string[] = [];
 
@@ -307,11 +322,27 @@ serve(async (req) => {
         }
     }
 
+    // Verify session ownership
+    const { data: sessionRecord } = await supabaseAdmin
+      .from('smart_editor_sessions')
+      .select('id')
+      .eq('id', session_id)
+      .eq('user_id', user.id)
+      .single();
+
+    if (!sessionRecord) {
+      return new Response(
+        JSON.stringify({ error: "Session not found or unauthorized" }),
+        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     // Update sessions
     const layersJson = JSON.stringify(layers);
     await supabaseAdmin.from('smart_editor_sessions')
       .update({ layers_data: layersJson })
-      .eq('id', session_id);
+      .eq('id', session_id)
+      .eq('user_id', user.id);
 
     return new Response(
       JSON.stringify({ layers, notice: notices.length ? notices.join(" ") : null }),

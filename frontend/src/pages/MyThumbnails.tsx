@@ -272,9 +272,6 @@ const MyThumbnails = () => {
                       >
                         {isFreePlan ? <><Lock className="h-3.5 w-3.5 mr-1.5" /> Smart Edit</> : <><Sparkles className="h-3.5 w-3.5 mr-1.5" /> ✨ Smart Edit</>}
                       </button>
-                      <button className="p-2 rounded-full bg-card/80 hover:bg-card transition-colors">
-                        <Pencil className="h-4 w-4 text-foreground" />
-                      </button>
                       {activeFilter === "deleted" ? (
                         <button
                           onClick={(e) => { e.stopPropagation(); restoreThumb(thumb.id); }}
@@ -294,7 +291,7 @@ const MyThumbnails = () => {
                             <DropdownMenuItem className="text-foreground" onClick={(e) => { e.stopPropagation(); navigate(`/dashboard/smart-editor?thumbnail_id=${thumb.id}&image_url=${encodeURIComponent(thumb.image_url || '')}`); }}>
                                <Sparkles className="h-3.5 w-3.5 mr-2" /> ✨ Smart Edit
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="text-foreground"><Pencil className="h-3.5 w-3.5 mr-2" /> Edit with AI</DropdownMenuItem>
+                            <DropdownMenuItem className="text-foreground" onClick={(e) => { e.stopPropagation(); navigate(`/dashboard/smart-editor?thumbnail_id=${thumb.id}&image_url=${encodeURIComponent(thumb.image_url || '')}`); }}><Pencil className="h-3.5 w-3.5 mr-2" /> Edit in Smart Editor</DropdownMenuItem>
                             <DropdownMenuItem className="text-destructive" onClick={() => softDelete([thumb.id])}>
                               <Trash2 className="h-3.5 w-3.5 mr-2" /> Delete
                             </DropdownMenuItem>

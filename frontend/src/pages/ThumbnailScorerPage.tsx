@@ -268,7 +268,7 @@ const ThumbnailScorerPage = () => {
                   <p className="text-sm text-foreground">💡 {imp.suggestion}</p>
                   <Button
                     variant="outline" size="sm"
-                    onClick={() => navigate("/dashboard/editor", { state: { imageUrl: selectedImage, instruction: imp.suggestion } })}
+                    onClick={() => navigate(`/dashboard/smart-editor?image_url=${encodeURIComponent(selectedImage || "")}`)}
                   >
                     <Pencil className="h-3 w-3 mr-1" /> Fix with AI
                   </Button>
@@ -278,7 +278,7 @@ const ThumbnailScorerPage = () => {
 
             {/* Actions */}
             <div className="flex gap-3 flex-wrap">
-              <Button variant="outline" onClick={() => navigate("/dashboard/editor", { state: { imageUrl: selectedImage } })}>
+              <Button variant="outline" onClick={() => navigate(`/dashboard/smart-editor?image_url=${encodeURIComponent(selectedImage || "")}`)}>
                 <Pencil className="h-4 w-4 mr-2" /> Improve with AI
               </Button>
               <Button variant="outline" onClick={() => { setResult(null); setSelectedImage(null); setUploadPreview(null); }}>

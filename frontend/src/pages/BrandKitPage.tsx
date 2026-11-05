@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Plus, Check, Trash2, Upload, Palette, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ const FRAME_STYLES = [
 const STYLE_OPTIONS = ["Realistic", "Cinematic", "Bold Graphic", "Minimal"];
 
 const BrandKitPage = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { data: credits } = useCredits();
   const queryClient = useQueryClient();
@@ -251,7 +253,7 @@ const BrandKitPage = () => {
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
               Brand Kits let you save your colors, logo, and style preferences so every thumbnail matches your channel identity.
             </p>
-            <Button className="bg-primary text-primary-foreground">Upgrade to Creator</Button>
+            <Button onClick={() => navigate("/pricing")} className="bg-primary text-primary-foreground">Upgrade to Creator</Button>
           </CardContent>
         </Card>
       </div>

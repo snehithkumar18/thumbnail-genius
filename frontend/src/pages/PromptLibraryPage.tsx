@@ -37,7 +37,7 @@ const PromptLibraryPage = () => {
   }, [activeCategory, search]);
 
   const handleUse = (prompt: string, target: "generate" | "shorts") => {
-    navigate(target === "shorts" ? "/dashboard/shorts" : "/dashboard", {
+    navigate(target === "shorts" ? "/dashboard/shorts" : "/dashboard/generate", {
       state: { prefillPrompt: prompt },
     });
   };

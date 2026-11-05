@@ -664,6 +664,43 @@ const GeneratePage = () => {
                 <p className="text-xs text-foreground/80 leading-relaxed">{enhancedPrompt}</p>
               </div>
             )}
+
+            {/* High-CTR Title-Thumbnail Pairing Suggestions (Setup + Payoff) */}
+            <div className="mt-4 p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">🎯</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-foreground">Suggested High-CTR Title Pairs</span>
+                </div>
+                <span className="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full font-medium">Curiosity Gap Optimized</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground">Top YouTube strategy: never repeat your thumbnail text in your title. Pair them as setup and payoff:</p>
+              <div className="space-y-1.5 pt-1">
+                {[
+                  { tag: "Curiosity Gap", title: prompt ? `Why Nobody Is Talking About This (${prompt.slice(0, 32)}...)` : "Why Nobody Is Talking About This (Revealed)" },
+                  { tag: "Bold Statement", title: prompt ? `The Real Truth About ${prompt.slice(0, 28)}` : "The Real Truth Nobody Told You" },
+                  { tag: "Question & Proof", title: prompt ? `I Tested ${prompt.slice(0, 24)} for 30 Days (Shocking)` : "I Tested This for 30 Days (Shocking Results)" },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center justify-between bg-card/80 p-2 rounded-lg border border-border/60 text-xs">
+                    <div className="flex items-center gap-2 truncate pr-2">
+                      <span className="text-[9px] uppercase font-bold text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.tag}</span>
+                      <span className="font-medium text-foreground truncate">{item.title}</span>
+                    </div>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="h-6 text-[10px] px-2 text-primary hover:bg-primary/10"
+                      onClick={() => {
+                        navigator.clipboard.writeText(item.title);
+                        toast.success("Title copied to clipboard!");
+                      }}
+                    >
+                      Copy
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         ) : (
           /* Empty State */

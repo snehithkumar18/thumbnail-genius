@@ -73,28 +73,39 @@ const VotePage = () => {
     if (!test || voted) return;
     const fp = getFingerprint();
 
-    // Insert vote
-    const { error: voteErr } = await supabase.from("ab_votes").insert({
-      test_id: test.id,
-      voter_fingerprint: fp,
-      choice,
+    // Safely cast vote using atomic database RPC
+    const { data: rpcData, error: rpcErr } = await supabase.rpc("record_ab_vote", {
+      p_test_id: test.id,
+      p_fingerprint: fp,
+      p_choice: choice,
     });
 
-    if (voteErr) {
-      if (voteErr.message?.includes("duplicate")) {
-        setVoted(true);
+    if (rpcErr) {
+      // Fallback for environments where migration is still propagating
+      const { error: voteErr } = await supabase.from("ab_votes").insert({
+        test_id: test.id,
+        voter_fingerprint: fp,
+        choice,
+      });
+
+      if (voteErr) {
+        if (voteErr.message?.includes("duplicate")) {
+          setVoted(true);
+          return;
+        }
         return;
       }
-      return;
+
+      const field = choice === "a" ? "votes_a" : "votes_b";
+      const newVal = choice === "a" ? liveVotesA + 1 : liveVotesB + 1;
+      await supabase.from("ab_tests").update({ [field]: newVal }).eq("id", test.id);
+    } else if (Array.isArray(rpcData) && rpcData[0]) {
+      setLiveVotesA(rpcData[0].votes_a);
+      setLiveVotesB(rpcData[0].votes_b);
+    } else {
+      if (choice === "a") setLiveVotesA((v) => v + 1);
+      else setLiveVotesB((v) => v + 1);
     }
-
-    // Update counts
-    const field = choice === "a" ? "votes_a" : "votes_b";
-    const newVal = choice === "a" ? liveVotesA + 1 : liveVotesB + 1;
-    await supabase.from("ab_tests").update({ [field]: newVal }).eq("id", test.id);
-
-    if (choice === "a") setLiveVotesA(v => v + 1);
-    else setLiveVotesB(v => v + 1);
 
     setVoted(true);
     setVotedChoice(choice);

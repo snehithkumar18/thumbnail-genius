@@ -67,4 +67,28 @@ build/
 
 # Scratch / Temp
 scratch/
+scripts/
 test-end-to-end.js
+
+
+# Local Motion Graphics Studio (Private Local Tool - Not pushed to GitHub)
+motion_graphics_studio/
+
+# Local Swarm Simulation Engine (MiroFish)
+mirofish_repo/
+
+# Local Test Outputs & Audio Models
+output/
+kokoro_models/
+test_male.mp3
+
+# Media & Video Generation Files (Private Local Video Production Only - Never pushed to GitHub)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.flac
+frontend/public/videos/
+**/videos/

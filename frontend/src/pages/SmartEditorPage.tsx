@@ -73,6 +73,7 @@ export default function SmartEditorPage() {
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<'layers' | 'edit'>('layers');
   const [isLoadingUrl, setIsLoadingUrl] = useState(false);
+  const [fontSearch, setFontSearch] = useState('');
 
   // Canva-Style Interactive Text Overlays State
   const [textOverlays, setTextOverlays] = useState<TextOverlay[]>([]);
@@ -963,7 +964,19 @@ export default function SmartEditorPage() {
                                 {/* Canva-Style Typography Controls */}
                                 <div className="space-y-3 pt-2 border-t border-border/50">
                                   <div>
-                                    <label className="text-xs font-semibold text-muted-foreground uppercase mb-1.5 block">Font Family</label>
+                                    <div className="flex items-center justify-between mb-1.5">
+                                      <label className="text-xs font-semibold text-muted-foreground uppercase">Font Family</label>
+                                      <span className="text-[10px] text-primary font-medium">{AVAILABLE_FONTS.filter(f => f.label.toLowerCase().includes(fontSearch.toLowerCase())).length} available</span>
+                                    </div>
+                                    <div className="relative mb-2">
+                                      <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                                      <Input 
+                                        placeholder="Search fonts (e.g. Beast, Impact)..." 
+                                        value={fontSearch} 
+                                        onChange={e => setFontSearch(e.target.value)}
+                                        className="pl-8 h-8 text-xs bg-background/50 border-border"
+                                      />
+                                    </div>
                                     <Select 
                                       value={textFontFamily} 
                                       onValueChange={(val) => {
@@ -977,7 +990,7 @@ export default function SmartEditorPage() {
                                         <SelectValue placeholder="Select Font" />
                                       </SelectTrigger>
                                       <SelectContent>
-                                        {AVAILABLE_FONTS.map(f => (
+                                        {AVAILABLE_FONTS.filter(f => f.label.toLowerCase().includes(fontSearch.toLowerCase())).map(f => (
                                           <SelectItem key={f.id} value={f.id} style={{ fontFamily: f.id }}>
                                             {f.label}
                                           </SelectItem>

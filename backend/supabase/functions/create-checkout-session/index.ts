@@ -36,12 +36,11 @@ Deno.serve(async (req: Request) => {
       { global: { headers: { Authorization: authHeader } } }
     );
 
-    const token = authHeader.replace('Bearer ', '');
-    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims) {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: corsHeaders });
     }
-    const userId = claimsData.claims.sub;
+    const userId = user.id;
 
     const { product_id, user_email, billing_country } = await req.json();
 
@@ -69,7 +68,7 @@ Deno.serve(async (req: Request) => {
       },
       body: JSON.stringify({
         billing: { city: null, country: billing_country === 'IN' ? 'IN' : 'US', state: null, street: null, zipcode: null },
-        customer: { email: user_email, name: user_email?.split('@')[0] ?? 'Customer' },
+        customer: { email: user.email ?? user_email, name: (user.email ?? user_email)?.split('@')[0] ?? 'Customer' },
         payment_link: true,
         product_cart: [{ product_id: product_id, quantity: 1 }],
         metadata: {

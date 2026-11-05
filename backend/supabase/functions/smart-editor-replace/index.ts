@@ -86,6 +86,21 @@ serve(async (req) => {
         return new Response(JSON.stringify({ error: "Unauthorized user" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    const checkUrl = (u: string | null | undefined) => {
+      if (!u || u.startsWith('data:image/')) return true;
+      try {
+        const parsed = new URL(u);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+        const h = parsed.hostname.toLowerCase();
+        if (h === 'localhost' || h === '127.0.0.1' || h.startsWith('169.254.') || h.startsWith('10.') || h.startsWith('192.168.')) return false;
+        return true;
+      } catch { return false; }
+    };
+
+    if (!checkUrl(current_image_url) || !checkUrl(replacement_image_url)) {
+      return new Response(JSON.stringify({ error: "Invalid or forbidden image URL host" }), { status: 400, headers: corsHeaders });
+    }
+
     const costKey = edit_type.toUpperCase();
     const creditCost = SMART_EDITOR_CREDITS[costKey] || 0;
     const apiCost = SMART_EDITOR_API_COSTS_USD[costKey] || 0;
@@ -303,18 +318,27 @@ serve(async (req) => {
         api_cost_usd: apiCost
     });
 
-    // Update session
+    // Update session with user_id scoping to prevent IDOR
     const { data: session } = await supabaseAdmin.from('smart_editor_sessions')
         .select('credits_used')
         .eq('id', session_id)
+        .eq('user_id', user.id)
         .single();
+
+    if (!session) {
+      return new Response(JSON.stringify({ error: "Session not found or forbidden" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
 
     await supabaseAdmin.from('smart_editor_sessions')
         .update({
             current_image_url: finalImageUrl,
             credits_used: (session?.credits_used || 0) + creditCost
         })
-        .eq('id', session_id);
+        .eq('id', session_id)
+        .eq('user_id', user.id);
 
     // Deduct credits via user_credits directly to avoid function invocation overhead and permission issues.
     if (creditCost > 0) {

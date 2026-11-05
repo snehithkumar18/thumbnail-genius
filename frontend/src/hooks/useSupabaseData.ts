@@ -27,8 +27,8 @@ export const useCredits = () => {
     queryFn: async () => {
       if (!user) return null;
       
-      // Development/Testing Bypass (Always enabled for testing)
-      if (true || import.meta.env.VITE_BYPASS_CREDITS === "true") {
+      // Development/Testing Bypass (Only active when VITE_BYPASS_CREDITS="true")
+      if (import.meta.env.VITE_BYPASS_CREDITS === "true") {
         return {
           id: "dev-bypass",
           user_id: user.id,

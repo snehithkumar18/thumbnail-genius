@@ -4,7 +4,7 @@ import useImage from 'use-image';
 import { Layer } from '@/hooks/useSmartEditor';
 import Konva from 'konva';
 import type { KonvaEventObject } from 'konva/lib/Node';
-import { ZoomIn, ZoomOut, Maximize, MousePointer, Type, Sparkles, Split } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize, MousePointer, Type, Sparkles, Split, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Blurhash } from 'react-blurhash';
 
@@ -282,6 +282,16 @@ export function EditorCanvas({
     }
     setEditingTextId(null);
     setTextareaPos(null);
+  };
+
+  // Mobile/Desktop Precision Layer Nudge
+  const handleNudge = (dx: number, dy: number) => {
+    if (!selectedTextId) return;
+    const current = textOverlays.find(t => t.id === selectedTextId);
+    if (!current) return;
+    const newX = Math.max(10, Math.min(1270, current.x + dx));
+    const newY = Math.max(10, Math.min(710, current.y + dy));
+    if (onTextOverlayMove) onTextOverlayMove(selectedTextId, newX, newY);
   };
 
   // Zoom controls
@@ -735,6 +745,24 @@ export function EditorCanvas({
         <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-muted" onClick={handleFit} title="Reset View">
           <Maximize className="h-3.5 w-3.5" />
         </Button>
+        {selectedTextId && (
+          <>
+            <div className="w-px h-3.5 bg-border/80 mx-0.5" />
+            <span className="text-[10px] font-bold text-primary tracking-wider uppercase px-1">Nudge:</span>
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-primary/20 text-foreground" onClick={() => handleNudge(-6, 0)} title="Nudge Left">
+              <ArrowLeft className="h-3.5 w-3.5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-primary/20 text-foreground" onClick={() => handleNudge(6, 0)} title="Nudge Right">
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-primary/20 text-foreground" onClick={() => handleNudge(0, -6)} title="Nudge Up">
+              <ArrowUp className="h-3.5 w-3.5" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-primary/20 text-foreground" onClick={() => handleNudge(0, 6)} title="Nudge Down">
+              <ArrowDown className="h-3.5 w-3.5" />
+            </Button>
+          </>
+        )}
         {hasEdits && (
           <>
             <div className="w-px h-3.5 bg-border/80 mx-0.5" />

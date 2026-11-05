@@ -459,6 +459,7 @@ export type Database = {
           name: string
           email: string
           whatsapp_number: string | null
+          country: string | null
           created_at: string
         }
         Insert: {
@@ -466,6 +467,7 @@ export type Database = {
           name: string
           email: string
           whatsapp_number?: string | null
+          country?: string | null
           created_at?: string
         }
         Update: {
@@ -473,6 +475,7 @@ export type Database = {
           name?: string
           email?: string
           whatsapp_number?: string | null
+          country?: string | null
           created_at?: string
         }
         Relationships: []

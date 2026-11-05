@@ -38,13 +38,21 @@ serve(async (req) => {
         return new Response(JSON.stringify({ error: "Unauthorized user" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    await supabaseAdmin.from('smart_editor_sessions')
+    const { count, error: updateErr } = await supabaseAdmin.from('smart_editor_sessions')
         .update({
             status: 'completed',
             current_image_url: final_image_url,
             updated_at: new Date().toISOString()
         })
-        .eq('id', session_id);
+        .eq('id', session_id)
+        .eq('user_id', user.id);
+
+    if (updateErr || count === 0) {
+        return new Response(JSON.stringify({ error: "Session not found or access denied" }), {
+            status: 404,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+    }
 
     return new Response(
       JSON.stringify({ success: true }),
