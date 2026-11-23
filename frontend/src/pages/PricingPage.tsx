@@ -71,6 +71,7 @@ const PricingPage = () => {
           product_id: productId,
           user_email: user.email,
           billing_country: currency === 'inr' ? 'IN' : 'US',
+          currency: currency.toUpperCase(),
         },
       });
       if (error) throw error;
@@ -109,19 +110,27 @@ const PricingPage = () => {
             Pay only for what you use. Start with $1 — no subscription needed.
           </motion.p>
 
-          <div className="flex items-center justify-center gap-3 mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
             <button
               onClick={() => { hapticFeedback("light"); setCurrency('usd'); }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${currency === 'usd' ? 'bg-primary border-primary text-primary-foreground shadow-lg' : 'bg-muted border-transparent text-muted-foreground'}`}
             >
-              $ USD
+              $ USD (International)
             </button>
             <button
               onClick={() => { hapticFeedback("light"); setCurrency('inr'); }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${currency === 'inr' ? 'bg-primary border-primary text-primary-foreground shadow-lg' : 'bg-muted border-transparent text-muted-foreground'}`}
             >
-              ₹ INR
+              ₹ INR (India)
             </button>
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-muted/60 border border-border text-xs text-muted-foreground mb-12">
+            {currency === 'inr' ? (
+              <span>🇮🇳 <strong>Cashfree Payments</strong>: Instant UPI (GPay, PhonePe, Paytm, BHIM), Cards & NetBanking</span>
+            ) : (
+              <span>🌍 <strong>Dodo Payments</strong>: All Major International Cards (Visa, Mastercard, Amex) & PayPal</span>
+            )}
           </div>
         </div>
       </section>

@@ -20,8 +20,20 @@ const SettingsPage = () => {
   const { plan, hasSubscription, subscriptionCredits, topupCredits, rolloverCredits, totalCredits } = usePlanAccess();
   const navigate = useNavigate();
   const [loading, setLoading] = useState<string | null>(null);
+  const [isIndian, setIsIndian] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const queryClientSettings = useQueryClient();
+
+  useEffect(() => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz?.includes('Kolkata') || tz?.includes('Calcutta') || tz?.includes('Asia/Colombo')) {
+        setIsIndian(true);
+      }
+    } catch {
+      setIsIndian(false);
+    }
+  }, []);
 
   // Fetch saved faces
   const { data: savedFaces } = useQuery({
@@ -66,7 +78,12 @@ const SettingsPage = () => {
     setLoading(productId);
     try {
       const { data, error } = await supabase.functions.invoke('create-checkout-session', {
-        body: { product_id: productId, user_email: user?.email, billing_country: 'US' },
+        body: {
+          product_id: productId,
+          user_email: user?.email,
+          billing_country: isIndian ? 'IN' : 'US',
+          currency: isIndian ? 'INR' : 'USD',
+        },
       });
       if (error) throw error;
       if (data?.checkout_url) window.location.href = data.checkout_url;
@@ -227,8 +244,15 @@ const SettingsPage = () => {
 
           {/* Top-up section */}
           <div className="glass-card rounded-xl p-6">
-            <h3 className="font-heading font-semibold text-foreground mb-1">Need more credits? Buy anytime.</h3>
-            <p className="text-xs text-muted-foreground mb-4">Credits stack with your subscription</p>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h3 className="font-heading font-semibold text-foreground mb-1">Need more credits? Buy anytime.</h3>
+                <p className="text-xs text-muted-foreground">Credits stack with your subscription and never expire</p>
+              </div>
+              <span className="text-xs px-2.5 py-1 rounded-full bg-muted/80 border border-border text-muted-foreground w-fit">
+                {isIndian ? "🇮🇳 UPI & Cards (Cashfree)" : "🌍 Cards & PayPal (Dodo Payments)"}
+              </span>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {TOPUP_PACKS.map((pack) => (
                 <button
@@ -238,7 +262,9 @@ const SettingsPage = () => {
                   className="glass-card rounded-lg p-4 text-left hover:border-primary/30 transition-colors"
                 >
                   <p className="font-heading font-bold text-foreground">{pack.label}</p>
-                  <p className="text-sm text-muted-foreground">{pack.credits} credits — ${pack.priceUsd}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {pack.credits} credits — {isIndian ? `₹${pack.priceInr}` : `$${pack.priceUsd}`}
+                  </p>
                 </button>
               ))}
             </div>
