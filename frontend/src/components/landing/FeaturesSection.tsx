@@ -350,7 +350,7 @@ function RecreateCompetitorVisual() {
             <Layers className="h-3.5 w-3.5 text-[#F5A623]" />
             <span>Layer 1: Cyan vs Orange High-Complementary Split</span>
           </span>
-          <span className="text-emerald-400 font-bold text-[10px]">+58% CTR</span>
+          <span className="text-emerald-400 font-bold text-[10px]">Sample: +58% CTR</span>
         </div>
         <div className="flex items-center justify-between text-[11px] bg-[#170C36] px-2.5 py-1.5 rounded border border-[#39206A]">
           <span className="flex items-center gap-1.5 text-zinc-300">
@@ -472,7 +472,7 @@ function ClickOptimizedTitlesVisual() {
           </div>
           <span className="bg-[#8B47FF] text-white text-[10px] font-extrabold px-2 py-1 rounded shrink-0 flex items-center gap-1">
             <Flame className="h-3 w-3 fill-white" />
-            98 CTR
+            Sample: 98 Score
           </span>
         </div>
 
@@ -486,7 +486,7 @@ function ClickOptimizedTitlesVisual() {
             </p>
           </div>
           <span className="bg-white/10 text-zinc-300 text-[10px] font-extrabold px-2 py-1 rounded shrink-0">
-            95 CTR
+            Sample: 95 Score
           </span>
         </div>
 
@@ -500,7 +500,7 @@ function ClickOptimizedTitlesVisual() {
             </p>
           </div>
           <span className="bg-white/10 text-zinc-300 text-[10px] font-extrabold px-2 py-1 rounded shrink-0">
-            97 CTR
+            Sample: 97 Score
           </span>
         </div>
       </div>

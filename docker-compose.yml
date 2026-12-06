@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  smart-editor-ai:
+    build:
+      context: ./smart-editor-ai
+      dockerfile: Dockerfile
+    ports:
+      - "8000:7860"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  smart-editor-service:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./smart-editor-service:/app
+    command: sh -c "npm ci && npm start"
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - REDIS_URL=redis://redis:6379
+      - SMART_EDITOR_AI_URL=http://smart-editor-ai:7860
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - smart-editor-ai
+    restart: unless-stopped

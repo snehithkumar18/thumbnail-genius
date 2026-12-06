@@ -64,7 +64,7 @@ export const PackagingProblemSection: React.FC<PackagingProblemSectionProps> = (
                   Amateur Packaging
                 </span>
                 <span className="text-xs text-muted-foreground/80 font-mono bg-destructive/10 text-destructive px-2 py-0.5 rounded">
-                  2.4% CTR
+                  Sample: 2.4% CTR
                 </span>
               </div>
 
@@ -130,7 +130,7 @@ export const PackagingProblemSection: React.FC<PackagingProblemSectionProps> = (
                   Thumbly AI Data-Backed Packaging
                 </span>
                 <span className="text-xs font-mono bg-[#8B47FF]/10 text-[#8B47FF] font-bold px-2 py-0.5 rounded flex items-center gap-1">
-                  <TrendingUp className="h-3 w-3" /> 11.8% CTR
+                  <TrendingUp className="h-3 w-3" /> Sample: 11.8% CTR
                 </span>
               </div>
 

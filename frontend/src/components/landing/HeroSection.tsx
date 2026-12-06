@@ -283,10 +283,10 @@ function ThumbnailMarqueeCard({ item }: { item: typeof ROW_1_THUMBNAILS[0] }) {
           {item.category}
         </span>
 
-        {/* CTR boost badge */}
+        {/* CTR boost badge (sample) */}
         <span className="absolute bottom-2 right-2 z-10 bg-[#8B47FF] text-[10px] font-extrabold text-white px-1.5 py-0.5 rounded flex items-center gap-0.5 shadow-md shadow-[#8B47FF]/30">
           <TrendingUp className="h-2.5 w-2.5" />
-          {item.ctr}
+          Sample · {item.ctr}
         </span>
       </div>
 
